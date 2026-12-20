@@ -17,7 +17,7 @@ Godot 4.8 (GDScript) match-3 game with a roguelike run loop, permanent meta-prog
 | Screen | Portrait, 900×1600 design size (was 720×1280 before the 12×12 board), window shown at 1080×1920 (shrunk to fit the screen) |
 | Grid | 12×12 (was 8×8 until Phase 6c), 6 colors (to be tuned once playable) |
 | Invalid swap | Bounces back. The Free Swap upgrade lets it stay. |
-| Shaped matches | 4-in-a-row earns a Strike charge, an L / T a Bomb charge (Strike and Bomb aren't sold in the shop). A cascade reaching its 3rd wave gives +1 move. |
+| Shaped matches | Every 2nd 4-in-a-row earns a Strike charge; with the Bomb node, an L / T earns a Bomb charge (Strike and Bomb aren't sold in the shop). A cascade reaching its 3rd wave gives +1 move. |
 | Special tiles | Not in the base game. Tile Forge upgrades make shaped matches leave special tiles instead (section 4). |
 | Level goals | Both kinds exist: **score target** levels and **enemy HP** levels (damage from matches). Each `LevelData` picks one; bosses always use HP. Score is tracked on every level for records and currency. |
 | **Loot** | **No generic equipment.** Bosses and expeditions drop materials and puzzle shards. Materials craft **Divine Weapons**, and every weapon counters specific boss abilities (section 6b). |
@@ -58,6 +58,8 @@ Godot 4.8 (GDScript) match-3 game with a roguelike run loop, permanent meta-prog
 | **8d. Unlocks and tutorial** ✅ | Features open one by one: Upgrades and Records after the first run, Constellations after 3 nodes in one coloured branch, Expeditions after 2 bosses, the AI Script (and Auto) after clearing a region by hand, the Forge after a material, Spirit puzzles after a shard, farming presets once those three are open. A tutorial teaches the board, shop and first boss in the first run, then each feature as it opens (Settings: Tutorial on/off, Replay). After every run, a "New!" list: records, milestones, unlocks (docs/TUTORIAL_WALKTHROUGH.md) | Learn the game a piece at a time |
 | **8e. Player avatar** ✅ | A new player makes their hero first: a name, the classic wizard or an avatar built from parts (outfit, headwear, face, held item) and colours (outfit, skin, hair, accent, background shape and colour), drawn as 16×16 pixel art. Tap the avatar in the hub to change it. Saved in the profile, so export and import carry it (docs/AVATAR_WALKTHROUGH.md) | Make the hero yours |
 | **8f. Logo and web symbols** ✅ | A pixel-art logo: three gems in a match in front of a sword on a purple tile (app icon, browser tab icon, loading screen), plus a wordmark version. A small bundled symbol font so ▶ ★ ✓ ⚔ 🔒 and friends show on the web (docs/LOGO_AND_FONTS_WALKTHROUGH.md) | Looks finished, everywhere |
+| **8g. Run modes and achievements** ✅ | The first run ends after the first boss; later runs generate their floors from the seed; Enter seed; the **Daily Omen** (a shared daily seed, an 80-point build for the day, Divine Weapon picks after bosses, one scored try). **Achievements** from lifetime counters open the tree's colour regions and rings and the shop's Spirits. Bomb unlocked by a Ruby node. Phones: a Menu button, long-press tooltips. Balance: slower energy and Strikes, bosses ×1.3, targets ×1.2, Skill Point cap 195 (docs/MODES_AND_ACHIEVEMENTS_WALKTHROUGH.md) | Every run different; a reason to come back each day |
+| **8h. Fiercer bosses** ✅ | Chains, Freeze, Petrify and Trap aim half their tiles at the boss's weak colour. **Trap**: clearing a trapped tile costs moves; only a Strike clears it safely. Bomb Spawn shown as the **Doom Clock**. **Backlash** (passive): each skill you use heals the boss and hurries its next ability. **BossDanger** scores each boss (HP per move, ability weights × how often it acts, passives); generated runs meet the bosses roughly easiest first, jittered by the seed (docs/MODES_AND_ACHIEVEMENTS_WALKTHROUGH.md section 9) | Bosses that push back, and a difficulty curve that still varies |
 | **8. Polish and web release** | Balance, juice (particles, sound), web export to GitHub Pages | A public link to play |
 | **Future** | Accounts, cloud saves, leaderboards (section 8) | |
 
@@ -299,7 +301,7 @@ Names are working titles; ✦ = keystone (big, single rank).
 **Ruby: Bomb / Explosion**
 | Node | Mechanic | Ranks scale |
 |---|---|---|
-| Blast Core | L / T makes a Bomb tile (instead of the charge) | — |
+| Bomb (was Blast Core) | Unlocks the Bomb skill: L / T matches earn Bomb charges | — |
 | Shape Forge | Every Nth charge-earning shape also leaves a tile | N = 4 → 1 |
 | Line Striker | 4-in-a-row makes a Line tile | — |
 | Chain Detonation | A bomb hit by another blast goes off as 5×5 | — |
@@ -634,7 +636,7 @@ Bosses act every N moves (a countdown shown under the avatar). Ideas, each a `Bo
 | Stone Golem | 3 | Emerald | Petrify, Quake |
 | Frost Wyrm | 6 | Ruby | Freeze, Color Lock |
 | Slime King | 9 | Sapphire | Ooze, Heal |
-| Clockwork Tyrant | 12 | Amethyst | Bomb Spawn, Lock, Drain |
+| Clockwork Tyrant | 12 | Amethyst | Doom Clock (was Bomb Spawn), Lock, Drain; phase 2 (every 2): Trap, Doom Clock, Lock, Drain |
 
 Rules shared by all overlays: one hit per cell per wave; a match hits the cells it clears (cover takes the hit instead of the tile) and their four neighbours; skills and blasts hit what they reach. Bombs and Color Lock count down after every move; abilities come every `ability_every` moves. A board left with no possible move is shuffled after the boss turn; if even that can't find one, chains and Color Lock are released.
 
@@ -661,7 +663,7 @@ Damage rules all run in one place, `LevelSession.hit_enemy()`, in this order: Sh
 |---|---|---|---|---|
 | Shadow Mage | 15 | Citrine | Fog, Weakness Shift, Shield (every 3) | Shield, Fog, Weakness Shift (every 2) |
 | Ashen Roc | 18 | Sapphire | Revive; Burn (every 3) | Inferno (every 3) |
-| Mirror Serpent | 21 | Ruby | Regenerate, Reflect; Shield (every 4) | — |
+| Mirror Serpent | 21 | Ruby | Backlash, Regenerate, Reflect; Shield (every 4) | — |
 | Mountain Titan | 24 | Amethyst | Colossus; Armour (every 4) | Armour, Quake (every 3) |
 | Storm Herald | 27 | Emerald | Ward, Charge (every 3) | Charge, Ward, Shield (every 2) |
 

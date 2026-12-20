@@ -2,7 +2,7 @@
 
 ## 1. The logo
 
-![logo](../logo.png)
+![logo](../assets/logo/logo.png)
 
 Pixel art, like the hero and the tiles: three gems lined up for a match (a
 red round gem, a gold diamond, a blue hexagon) in front of a sword, with
