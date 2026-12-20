@@ -15,3 +15,11 @@ Your progress is saved in your browser (guest mode). Use Export save in the
 Esc menu to keep a copy.
 
 This repository holds the web build (served by GitHub Pages).
+
+## How it was made
+
+The [docs](docs/) folder follows the design step by step:
+[DESIGN.md](docs/DESIGN.md) is the plan and the list of phases, and each
+`*_WALKTHROUGH.md` explains one phase or feature as it was built (in
+Godot 4, with notes for newcomers). [TESTING.md](docs/TESTING.md) lists the
+tests and the Test Mode switches.
